@@ -55,6 +55,11 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
         ctrl.dispose();
         return;
       }
+      // Dummy delay on 3rd video to showcase skeleton loading
+      if (widget.index == 2) {
+        await Future.delayed(const Duration(seconds: 2));
+        if (!mounted) return;
+      }
       setState(() => _initialized = true);
       // Auto-play if this is the current page
       final bloc = context.read<FeedBloc>();
@@ -127,23 +132,25 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
           ),
 
           // ---- Gradient vignette for text readability ----
-          const _GradientVignette(),
+          if (_initialized) const _GradientVignette(),
 
           // ---- Double-tap like overlay ----
-          DoubleTapLikeOverlay(
-            onDoubleTap: () => context
-                .read<FeedBloc>()
-                .add(FeedVideoLiked(widget.index)),
-            child: const SizedBox.expand(),
-          ),
+          if (_initialized)
+            DoubleTapLikeOverlay(
+              onDoubleTap: () => context
+                  .read<FeedBloc>()
+                  .add(FeedVideoLiked(widget.index)),
+              child: const SizedBox.expand(),
+            ),
 
           // ---- Video info ----
-          Positioned(
-            left: 16,
-            right: 80,
-            bottom: 52,
-            child: _VideoInfo(video: widget.video),
-          ),
+          if (_initialized)
+            Positioned(
+              left: 16,
+              right: 80,
+              bottom: 52,
+              child: _VideoInfo(video: widget.video),
+            ),
 
           // ---- Progress scrubber ----
           if (_initialized && _controller != null)

@@ -14,7 +14,7 @@ abstract final class AppConstants {
   static const Duration scrubberExpandDuration = Duration(milliseconds: 200);
 
   // Sizes
-  static const double heartSize = 80.0;
+  static const double heartSize = 180.0;
   static const double progressBarHeight = 3.0;
   static const double progressBarExpandedHeight = 6.0;
   static const double scrubberHitAreaHeight = 44.0;

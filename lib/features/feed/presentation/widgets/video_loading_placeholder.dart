@@ -41,14 +41,23 @@ class _VideoLoadingPlaceholderState extends State<VideoLoadingPlaceholder>
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Pulsing play icon
+              // Breathing circle animation
               Center(
-                child: Opacity(
-                  opacity: 0.15 + 0.2 * pulse,
-                  child: const Icon(
-                    Icons.play_circle_outline_rounded,
-                    size: 72,
-                    color: Colors.white,
+                child: Transform.scale(
+                  scale: 0.8 + 0.4 * pulse,
+                  child: Opacity(
+                    opacity: 0.15 + 0.35 * pulse,
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white,
+                          width: 2.5,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

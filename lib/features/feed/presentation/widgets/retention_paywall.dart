@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../../../core/animations/spring_curves.dart';
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/app_strings.dart';
 import 'shimmer_cta_button.dart';
 
 /// Full-screen paywall overlay with animated blur + slide-up card.
@@ -207,7 +208,7 @@ class _PaywallCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const Text(
-            'Episode Locked',
+            AppStrings.episodeLocked,
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
@@ -218,8 +219,8 @@ class _PaywallCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             videoTitle.isNotEmpty
-                ? 'Continue watching "$videoTitle" and discover what happens next.'
-                : 'Watch the full episode and discover what happens next.',
+                ? AppStrings.continueWatching(videoTitle)
+                : AppStrings.watchFullEpisode,
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 14,
@@ -229,12 +230,12 @@ class _PaywallCard extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           ShimmerCTAButton(
-            label: 'Unlock Episode',
+            label: AppStrings.unlockEpisode,
             onPressed: onUnlock,
           ),
           const SizedBox(height: 12),
           Text(
-            'Try free for 7 days',
+            AppStrings.tryFree,
             style: TextStyle(
               fontSize: 13,
               color: Colors.white.withValues(alpha: 0.4),
